@@ -47,7 +47,7 @@ input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(-
 <body>
 <div class="wrap">
   <header>
-    <div class="kicker">Noida homestyle plan</div>
+    <div class="kicker" id="greet"></div>
     <h1>Meal Hub</h1>
     <div class="sub">Healthy cooking, happy living.</div>
   </header>
@@ -374,6 +374,19 @@ function renderAll(){
 
 renderAll();
 makePlan();
+
+(function greet(){
+  const h = new Date().getHours();
+  const part = h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Late night, so keep it light";
+  const tips = {
+    "Still up": "A glass of water first, then decide.",
+    "Good morning": "Start small and steady today.",
+    "Good afternoon": "A simple lunch keeps the afternoon sharp.",
+    "Good evening": "Eat early, rest well.",
+    "Late night, so keep it light": "If you're hungry, the cravings list has something small."
+  };
+  document.getElementById("greet").textContent = part + " · " + tips[part];
+})();
 </script>
 </body>
 </html>
