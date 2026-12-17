@@ -305,9 +305,22 @@ function renderRecipes(highlight){
   if (highlight){ const el = document.getElementById('r-' + highlight); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 
+const DAILY_TARGET = 2000;
+
 function makePlan(){
   const meals = ['breakfast','lunch','snack','dinner'];
-  const picks = meals.map(m => rnd(byMeal(m)));
+  const pools = meals.map(m => byMeal(m));
+  const perPerson = d => Math.round(d.k / 2);
+  let picks = null, bestGap = Infinity;
+  // Try random combinations and keep one whose daily total is closest to the target.
+  for (let attempt = 0; attempt < 2000 && bestGap > 40; attempt++) {
+    const combo = pools.map(p => p.length ? rnd(p) : null);
+    if (combo.some(d => !d)) break;
+    const total = combo.reduce((s, d) => s + perPerson(d), 0);
+    const gap = Math.abs(total - DAILY_TARGET);
+    if (gap < bestGap) { bestGap = gap; picks = combo; }
+  }
+  if (!picks) picks = pools.map(p => rnd(p));
   document.getElementById('plan').innerHTML = picks.map((d, i) =>
     '<div class="pick' + (d ? ' link' : '') + '"' + (d ? ' onclick="openRecipe(\'' + d.id + '\')"' : '') + '><div class="label">' + MEAL_LABEL[meals[i]] + '</div>' +
     (d ? '<div class="val">' + esc(d.n) + '</div><div class="kcal">' + Math.round(d.k / 2) + ' kcal</div>' : '<div class="empty">No dishes</div>') +
