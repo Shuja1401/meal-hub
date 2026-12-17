@@ -23,6 +23,9 @@ section.tab.on{display:block}
 .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .pick .val{font-size:16px;margin-top:2px}
+.pick.link{cursor:pointer;padding:6px;margin:-6px;border-radius:2px}
+.pick.link:hover{background:var(--soft)}
+.pick.link:hover .val{text-decoration:underline}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--rule);cursor:pointer}
 .row:hover{background:var(--soft)}
 .num{color:var(--muted);font-size:11px;width:26px;flex:none}
@@ -306,7 +309,7 @@ function makePlan(){
   const meals = ['breakfast','lunch','snack','dinner'];
   const picks = meals.map(m => rnd(byMeal(m)));
   document.getElementById('plan').innerHTML = picks.map((d, i) =>
-    '<div class="pick"><div class="label">' + MEAL_LABEL[meals[i]] + '</div>' +
+    '<div class="pick' + (d ? ' link' : '') + '"' + (d ? ' onclick="openRecipe(\'' + d.id + '\')"' : '') + '><div class="label">' + MEAL_LABEL[meals[i]] + '</div>' +
     (d ? '<div class="val">' + esc(d.n) + '</div><div class="kcal">' + Math.round(d.k / 2) + ' kcal</div>' : '<div class="empty">No dishes</div>') +
     '</div>'
   ).join('');
